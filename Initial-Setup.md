@@ -41,5 +41,6 @@ Enable the Barrel Jack connector on the Jetson Nano as specified in https://jets
 ```bash
 git clone https://github.com/jetsonhacks/installRealSenseSDK.git && cd installRealSenseSDK
 ./buildLibrealsense.sh
-echo 'export PYTHONPATH=$PYTHONPATH:/usr/local/lib/python3.6/pyrealsense2
+echo 'export PYTHONPATH=$PYTHONPATH:/usr/local/lib/python3.6/pyrealsense2' >> ~/.bashrc
+source ~\.bashrc
 ```
