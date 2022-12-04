@@ -1,6 +1,6 @@
 
 # 1. Flash SD
-Please flash your SD card as specified in [here](https://developer.nvidia.com/embedded/learn/get-started-jetson-nano-devkit#write)
+Please flash your SD card as specified in [here](https://developer.nvidia.com/embedded/learn/get-started-jetson-nano-devkit#write).
 After initial boot:
 ```bash
 sudo apt update
@@ -43,4 +43,60 @@ git clone https://github.com/jetsonhacks/installRealSenseSDK.git && cd installRe
 ./buildLibrealsense.sh
 echo 'export PYTHONPATH=$PYTHONPATH:/usr/local/lib/python3.6/pyrealsense2' >> ~/.bashrc
 source ~\.bashrc
+```
+
+# 4. ROS Melodic
+
+```bash
+sudo sh -c 'echo "deb http://packages.ros.org/ros/ubuntu $(lsb_release -sc) main" > /etc/apt/sources.list.d/ros-latest.list'
+sudo apt-key adv --keyserver 'hkp://keyserver.ubuntu.com:80' --recv-key C1CF6E31E6BADE8868B172B4F42ED6FBAB17C654
+sudo apt-get update
+sudo apt install ros-melodic-desktop-full
+echo "source /opt/ros/melodic/setup.bash" >> ~/.bashrc
+source ~/.bashrc
+```
+
+## a. Setup catkin workspace
+
+First of all, we have to setup a catkin workspace for `Python 3` for which we need to install some tools
+
+```bash
+sudo apt-get install python3-venv python3-catkin-pkg-modules
+mkdir -p ottobot_ws/src
+cd ottobot_ws && catkin_make -DPYTHON_EXECUTABLE=/usr/bin/python3
+python3 -m venv venv  # Always good to work in virtual envs
+source devel/setup.bash
+source venv/bin/activate
+```
+
+## b. cv_bridge support with Python3 and OpenCV 4.6.0
+
+Download `cv_bridge` package for `noetic`. Although the Nano comes with Ubuntu 18.04(i.e. `melodic`), `noetic` is the one with support for installed OpenCv 4.*.
+
+```bash
+cd src
+git clone -b noetic https://github.com/ros-perception/vision_opencv.git
+```
+
+Then, we need to modify line 11 in `~/ottobot_ws/src/vision_opencv/cv_bridge/CMakeLists.txt` from:
+
+`find_package(Boost REQUIRED python37)`
+
+to 
+
+`find_package(Boost REQUIRED python3)`
+
+Finally we build the package
+
+```shell
+cd ~/ottobot_ws
+catkin_make
+```
+
+## c. Get the Ottobot ROS package
+
+```
+cd src
+git clone https://github.com/pfontana96/ottobot_ros.git
+cd src/ottobot_ros && pip install -r requirements.txt
 ```
