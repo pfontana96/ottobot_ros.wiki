@@ -100,3 +100,10 @@ cd src
 git clone https://github.com/pfontana96/ottobot_ros.git
 cd src/ottobot_ros && pip install -r requirements.txt
 ```
+
+Now you need to enable hardware on PWM pins (32 and 33 on Jetson Nano) on:
+```bash
+sudo /opt/nvidia/jetson-io/jetson-io.py
+```
+
+> **_NOTE:_** There're some known issues with this python executable. See https://www.youtube.com/watch?v=eImDQ0PVu2Y if you encounter any
