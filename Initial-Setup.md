@@ -61,7 +61,7 @@ source ~/.bashrc
 First of all, we have to setup a catkin workspace for `Python 3` for which we need to install some tools
 
 ```bash
-sudo apt-get install python3-venv python3-catkin-pkg-modules
+sudo apt-get install python3-venv python3-catkin-pkg-modules python3-rospkg-modules
 mkdir -p ottobot_ws/src
 cd ottobot_ws && catkin_make -DPYTHON_EXECUTABLE=/usr/bin/python3
 python3 -m venv venv  # Always good to work in virtual envs
