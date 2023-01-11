@@ -1,4 +1,3 @@
-
 # 1. Flash SD
 Please flash your SD card as specified in [here](https://developer.nvidia.com/embedded/learn/get-started-jetson-nano-devkit#write).
 After initial boot:
@@ -6,6 +5,13 @@ After initial boot:
 sudo apt update
 sudo apt upgrade
 ```
+Enable auto login to avoid losing ssh connection, by uncommenting the following lines in `AutomaticLoginEnable = true` and `AutomaticLogin = user` (put your username on `user`)
+```bash
+sudo nano /etc/gdm3/custom.conf
+```
+
+> **_NOTE:_** Its always good to disable wifi power saving when developing on the nano `sudo /sbin/iw dev wlan0 set power_save off`
+
 # 2. OpenCV 4.6.0 + CUDA
 
 Pre-installed OpenCV on the Jetson Nano has no CUDA support, so we need to override it (this step might take up to 3hs). First check available RAM+swap space with
@@ -45,7 +51,26 @@ echo 'export PYTHONPATH=$PYTHONPATH:/usr/local/lib/python3.6/pyrealsense2' >> ~/
 source ~\.bashrc
 ```
 
-# 4. ROS Melodic
+# 4. Numba
+
+```bash
+git clone https://github.com/wjakob/tbb.git
+cd tbb/build
+cmake ..
+make -j 1
+sudo make install
+sudo apt install -y llvm-10
+export LLVM_CONFIG=/usr/bin/llvm-config-10
+```
+
+Then inside your Python virtual environment (see section below):
+```bash
+pip install llvmlite
+pip install Cython
+pip install numba
+```
+
+# 5. ROS Melodic
 
 ```bash
 sudo sh -c 'echo "deb http://packages.ros.org/ros/ubuntu $(lsb_release -sc) main" > /etc/apt/sources.list.d/ros-latest.list'
