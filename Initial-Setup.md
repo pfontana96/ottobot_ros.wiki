@@ -40,6 +40,12 @@ sudo chmod 755 ./OpenCV-4-6-0.sh
 ./OpenCV-4-6-0.sh
 ```
 
+When working inside a virtual env, it might be that the system installed wrapper `cv2` is not found, so we have to add it. After activating the virtual env (i.e. `source venv/bin/activate`) run the following:
+
+```bash
+cp -r $(/usr/bin/python3 -c "import cv2, inspect; from pathlib import Path; print(Path(inspect.getfile(cv2)).parent)") $(python -c "import site; print(site.getsitepackages()[0])") 
+```
+
 # 3. Realsense SDK
 
 Enable the Barrel Jack connector on the Jetson Nano as specified in https://jetsonhacks.com/2019/04/10/jetson-nano-use-more-power/ . Then run:
@@ -65,8 +71,11 @@ export LLVM_CONFIG=/usr/bin/llvm-config-10
 
 Then inside your Python virtual environment (see section below):
 ```bash
+python -m pip install --upgrade pip
 pip install llvmlite
 pip install Cython
+pip install wheel
+pip install scipy==1.3.3
 pip install numba
 ```
 
@@ -89,10 +98,12 @@ First of all, we have to setup a catkin workspace for `Python 3` for which we ne
 sudo apt-get install python3-venv python3-catkin-pkg-modules python3-rospkg-modules
 mkdir -p ottobot_ws/src
 cd ottobot_ws && catkin_make -DPYTHON_EXECUTABLE=/usr/bin/python3
-python3 -m venv venv --system-site-packages # Always good to work in virtual envs
+python3 -m venv venv # Always good to work in virtual envs
 source devel/setup.bash
 source venv/bin/activate
 ```
+
+> **_NOTE:_** Remember to add cv2 wrapper to this virtual environment as shown above on section 2
 
 ## b. cv_bridge support with Python3 and OpenCV 4.6.0
 
