@@ -12,7 +12,20 @@ sudo nano /etc/gdm3/custom.conf
 
 > **_NOTE:_** Its always good to disable wifi power saving when developing on the nano `sudo /sbin/iw dev wlan0 set power_save off`
 
-# 2. OpenCV 4.6.0 + CUDA
+# 2. Python 3.7
+
+This project is based on Python 3.7 but the Jetson Nano Dev Kit comes with Python 3.6 preinstalled, so we must install it:
+ ```bash
+sudo apt-get update
+sudo apt-get upgrade
+sudo apt-get install -y python3.7-dev
+sudo rm /usr/bin/python3
+sudo ln -s /usr/bin/python3.7 /usr/bin/python3
+sudo apt-get install python3-pip
+sudo -H pip3 install --upgrade numpy
+```
+
+# 3. OpenCV 4.6.0 + CUDA
 
 Pre-installed OpenCV on the Jetson Nano has no CUDA support, so we need to override it (this step might take up to 3hs). First check available RAM+swap space with
 
@@ -46,14 +59,14 @@ When working inside a virtual env, it might be that the system installed wrapper
 cp -r $(/usr/bin/python3 -c "import cv2, inspect; from pathlib import Path; print(Path(inspect.getfile(cv2)).parent)") $(python -c "import site; print(site.getsitepackages()[0])") 
 ```
 
-# 3. Realsense SDK
+# 4. Realsense SDK
 
 Enable the Barrel Jack connector on the Jetson Nano as specified in https://jetsonhacks.com/2019/04/10/jetson-nano-use-more-power/ . Then run:
 
 ```bash
 git clone https://github.com/jetsonhacks/installRealSenseSDK.git && cd installRealSenseSDK
 ./buildLibrealsense.sh
-echo 'export PYTHONPATH=$PYTHONPATH:/usr/local/lib/python3.6/pyrealsense2' >> ~/.bashrc
+echo 'export PYTHONPATH=$PYTHONPATH:/usr/local/lib/python3.7/pyrealsense2' >> ~/.bashrc
 source ~\.bashrc
 ```
 
