@@ -70,7 +70,7 @@ echo 'export PYTHONPATH=$PYTHONPATH:/usr/local/lib/python3.7/pyrealsense2' >> ~/
 source ~\.bashrc
 ```
 
-# 4. Numba
+# 5. Numba
 
 ```bash
 git clone https://github.com/wjakob/tbb.git
@@ -92,7 +92,7 @@ pip install scipy==1.3.3
 pip install numba
 ```
 
-# 5. ROS Melodic
+# 6. ROS Melodic
 
 ```bash
 sudo sh -c 'echo "deb http://packages.ros.org/ros/ubuntu $(lsb_release -sc) main" > /etc/apt/sources.list.d/ros-latest.list'
@@ -142,7 +142,23 @@ cd ~/ottobot_ws
 catkin_make
 ```
 
-## c. Get the Ottobot ROS package
+## c. tf2 support for Python 3
+Install empy
+
+```bash
+sudo apt-get install python3-empy
+```
+
+Compile tf2 inside the catkin workspace
+
+```bash
+cd ~/ottobot_ws/src
+git clone -b melodic-devel https://github.com/ros/geometry2.git
+cd ..
+catkin_make
+```
+
+## d. Get the Ottobot ROS package
 
 ```
 cd src
